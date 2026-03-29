@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="004" author="approve_system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists schemaName="approve_system" tableName="approve_transaction"/>
+            </not>
+        </preConditions>
+
+        <createTable schemaName="approve_system" tableName="approve_transaction">
+            <column name="id" type="serial4">
+                <constraints primaryKey="true" primaryKeyName="approve_transaction_pkey" nullable="false"/>
+            </column>
+            <column name="detail" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="remark" type="text">
+                <constraints nullable="true"/>
+            </column>
+            <column name="status" type="int4">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamptz">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamptz">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableSchemaName="approve_system"
+            baseTableName="approve_transaction"
+            baseColumnNames="status"
+            constraintName="fk_approve_transaction_status"
+            referencedTableSchemaName="approve_system"
+            referencedTableName="approve_status"
+            referencedColumnNames="id"/>
+
+        <rollback>
+            <dropTable schemaName="approve_system" tableName="approve_transaction"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

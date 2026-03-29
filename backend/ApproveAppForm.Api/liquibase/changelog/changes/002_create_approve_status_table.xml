@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="002" author="approve_system">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists schemaName="approve_system" tableName="approve_status"/>
+            </not>
+        </preConditions>
+
+        <createTable schemaName="approve_system" tableName="approve_status">
+            <column name="id" type="serial4">
+                <constraints primaryKey="true" primaryKeyName="approve_status_pkey" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(50)">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable schemaName="approve_system" tableName="approve_status"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

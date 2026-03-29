@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="003" author="approve_system">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM approve_system.approve_status
+            </sqlCheck>
+        </preConditions>
+
+        <insert schemaName="approve_system" tableName="approve_status">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="รออนุมัติ"/>
+        </insert>
+        <insert schemaName="approve_system" tableName="approve_status">
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="อนุมัติ"/>
+        </insert>
+        <insert schemaName="approve_system" tableName="approve_status">
+            <column name="id" valueNumeric="3"/>
+            <column name="name" value="ไม่อนุมัติ"/>
+        </insert>
+
+        <sql>SELECT setval('approve_system.approve_status_id_seq', 3, true)</sql>
+
+        <rollback>
+            <delete schemaName="approve_system" tableName="approve_status"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

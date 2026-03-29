@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ApproveAppForm.Api/ApproveAppForm.Api.csproj" />
+  <Project Path="ApproveAppForm.Tests/ApproveAppForm.Tests.csproj" />
+</Solution>

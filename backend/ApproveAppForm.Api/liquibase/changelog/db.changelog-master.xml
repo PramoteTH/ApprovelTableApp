@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <include file="changes/001_create_approve_system_schema.xml"/>
+    <include file="changes/002_create_approve_status_table.xml"/>
+    <include file="changes/003_insert_approve_status_data.xml"/>
+    <include file="changes/004_create_approve_transaction_table.xml"/>
+    <include file="changes/005_insert_approve_transaction_mock_data.xml"/>
+
+</databaseChangeLog>
